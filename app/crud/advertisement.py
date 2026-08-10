@@ -1,3 +1,5 @@
+from datetime import date, datetime, timedelta
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -24,6 +26,7 @@ def search_advertisements(
     description: str | None = None,
     min_price: float | None = None,
     max_price: float | None = None,
+    created_at: str | None = None,
 ) -> list[Advertisement]:
     query = select(Advertisement)
     if title:
@@ -36,6 +39,15 @@ def search_advertisements(
         query = query.where(Advertisement.price >= min_price)
     if max_price is not None:
         query = query.where(Advertisement.price <= max_price)
+    if created_at is not None:
+        try:
+            target_date = date.fromisoformat(created_at)
+            query = query.where(
+                Advertisement.created_at >= target_date,
+                Advertisement.created_at < target_date + timedelta(days=1),
+            )
+        except ValueError:
+            pass
     return db.execute(query).scalars().all()
 
 
