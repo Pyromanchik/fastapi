@@ -5,6 +5,6 @@ from app.dependencies import init_db
 
 app = FastAPI(title="Advertisement Service", version="1.0.0")
 
-app.include_router(api_router, prefix="/api/v1")
+app.include_router(api_router)
 
 init_db()

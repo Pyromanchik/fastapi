@@ -35,9 +35,11 @@ def search(
     title: str | None = Query(None),
     author: str | None = Query(None),
     description: str | None = Query(None),
+    min_price: float | None = Query(None),
+    max_price: float | None = Query(None),
     db=Depends(get_db),
 ):
-    return search_advertisements(db, title, author, description)
+    return search_advertisements(db, title, author, description, min_price, max_price)
 
 
 @router.patch("/{advertisement_id}", response_model=AdvertisementResponse)

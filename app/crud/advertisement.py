@@ -22,6 +22,8 @@ def search_advertisements(
     title: str | None = None,
     author: str | None = None,
     description: str | None = None,
+    min_price: float | None = None,
+    max_price: float | None = None,
 ) -> list[Advertisement]:
     query = select(Advertisement)
     if title:
@@ -30,6 +32,10 @@ def search_advertisements(
         query = query.where(Advertisement.author.ilike(f"%{author}%"))
     if description:
         query = query.where(Advertisement.description.ilike(f"%{description}%"))
+    if min_price is not None:
+        query = query.where(Advertisement.price >= min_price)
+    if max_price is not None:
+        query = query.where(Advertisement.price <= max_price)
     return db.execute(query).scalars().all()
 
 
